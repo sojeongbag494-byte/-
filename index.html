@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💘 LOVELABS</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--hot:#ff2d55;--pink:#ff6b9d;--cyan:#00f5ff;--purple:#bf5af2;--yellow:#ffd60a;--green:#30d158;--dark:#0a0a0f;--darker:#050508;--card:rgba(255,255,255,.045);--bdr:rgba(255,255,255,.09);--gh:0 0 28px rgba(255,45,85,.5);--gc:0 0 28px rgba(0,245,255,.4);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--darker);color:#fff;font-family:'Noto Sans KR',sans-serif;min-height:100vh;overflow-x:hidden;cursor:none;}
+#cur{position:fixed;width:16px;height:16px;border-radius:50%;pointer-events:none;z-index:99999;background:var(--hot);mix-blend-mode:screen;transform:translate(-50%,-50%);box-shadow:0 0 18px var(--hot);transition:width .15s,height .15s;}
+#curR{position:fixed;width:36px;height:36px;border:1.5px solid rgba(255,45,85,.4);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);}
+.bgm{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 80% 50% at 20% 20%,rgba(191,90,242,.12),transparent 60%),radial-gradient(ellipse 60% 80% at 80% 80%,rgba(255,45,85,.09),transparent 60%),radial-gradient(ellipse 100% 40% at 50% 50%,rgba(0,245,255,.05),transparent 70%);animation:msh 9s ease-in-out infinite alternate;}
+@keyframes msh{0%{transform:scale(1);}100%{transform:scale(1.06) rotate(2deg);}}
+.bgg{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(255,45,85,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,45,85,.025) 1px,transparent 1px);background-size:55px 55px;animation:gmv 20s linear infinite;}
+@keyframes gmv{to{background-position:55px 55px;}}
+.ptl{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+.p{position:absolute;border-radius:50%;animation:pfl linear infinite;}
+@keyframes pfl{0%{transform:translateY(105vh) rotate(0deg);opacity:0;}8%{opacity:1;}92%{opacity:1;}100%{transform:translateY(-5vh) rotate(720deg);opacity:0;}}
+#app{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;}
+.hdr{padding:14px 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bdr);backdrop-filter:blur(20px);position:sticky;top:0;z-index:100;background:rgba(5,5,8,.88);flex-wrap:wrap;gap:10px;}
+.logo{font-family:'Black Han Sans',sans-serif;font-size:24px;background:linear-gradient(135deg,var(--hot),var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:lglo 3s ease-in-out infinite alternate;}
+@keyframes lglo{0%{filter:drop-shadow(0 0 8px rgba(255,45,85,.8));}100%{filter:drop-shadow(0 0 18px rgba(191,90,242,.8));}}
+.navt{display:flex;gap:3px;background:rgba(255,255,255,.04);padding:3px;border-radius:11px;border:1px solid var(--bdr);}
+.nt{padding:7px 13px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,.4);transition:all .22s;font-family:'Noto Sans KR',sans-serif;}
+.nt.on{background:linear-gradient(135deg,var(--hot),var(--purple));color:#fff;box-shadow:var(--gh);}
+.nt:hover:not(.on){color:#fff;background:rgba(255,255,255,.08);}
+.scr{display:none;padding:32px 26px;max-width:1200px;margin:0 auto;width:100%;}
+.scr.on{display:block;animation:si .42s cubic-bezier(.34,1.56,.64,1);}
+@keyframes si{0%{opacity:0;transform:translateY(26px) scale(.97);}100%{opacity:1;transform:none;}}
+.awrap{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;min-height:calc(100vh - 100px);}
+@media(max-width:700px){.awrap{grid-template-columns:1fr;}}
+.ahi{font-size:100px;display:block;animation:hb 1.6s ease-in-out infinite;filter:drop-shadow(0 0 25px rgba(255,45,85,.8));}
+@keyframes hb{0%,100%{transform:scale(1) rotate(-5deg);}25%{transform:scale(1.15) rotate(5deg);}75%{transform:scale(1.08) rotate(3deg);}}
+.aht{font-family:'Black Han Sans',sans-serif;font-size:46px;line-height:1.1;margin-top:14px;background:linear-gradient(135deg,#fff 0%,var(--pink) 50%,var(--purple) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.ahp{margin-top:12px;font-size:14px;color:rgba(255,255,255,.42);line-height:1.9;}
+.hstats{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;}
+.hsc{text-align:center;padding:13px 20px;background:rgba(255,255,255,.04);border:1px solid var(--bdr);border-radius:13px;}
+.hscn{font-family:'Space Mono',monospace;font-size:24px;}
+.hscl{font-size:10px;color:rgba(255,255,255,.33);margin-top:3px;}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:32px;backdrop-filter:blur(20px);position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,45,85,.04),transparent 60%);pointer-events:none;}
+.atabs{display:flex;margin-bottom:24px;background:rgba(255,255,255,.05);border-radius:10px;padding:3px;}
+.atb{flex:1;padding:10px;text-align:center;border-radius:7px;cursor:pointer;font-weight:700;font-size:13px;transition:all .28s;color:rgba(255,255,255,.35);}
+.atb.on{background:linear-gradient(135deg,var(--hot),var(--purple));color:#fff;box-shadow:var(--gh);}
+.fg{margin-bottom:17px;}
+.fl{display:block;font-size:10px;font-weight:700;color:rgba(255,255,255,.42);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;font-family:'Space Mono',monospace;}
+.fi{width:100%;padding:12px 16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#fff;font-size:14px;font-family:'Noto Sans KR',sans-serif;transition:all .28s;outline:none;}
+.fi:focus{border-color:var(--hot);box-shadow:0 0 0 3px rgba(255,45,85,.16),var(--gh);}
+.fi::placeholder{color:rgba(255,255,255,.2);}
+textarea.fi{resize:vertical;min-height:72px;line-height:1.6;}
+.btn{padding:12px 22px;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;border:none;font-family:'Black Han Sans',sans-serif;letter-spacing:.5px;transition:all .28s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;}
+.btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.16);transform:translateX(-100%) skewX(-15deg);transition:transform .32s;}
+.btn:hover::after{transform:translateX(100%) skewX(-15deg);}
+.btn:hover{transform:translateY(-3px) scale(1.02);}
+.btn:active{transform:scale(.97);}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.bp{width:100%;background:linear-gradient(135deg,var(--hot),var(--purple));color:#fff;box-shadow:var(--gh),0 8px 26px rgba(255,45,85,.26);}
+.bs{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);color:#fff;}
+.bd{background:linear-gradient(135deg,#ff3b30,#ff6b00);color:#fff;box-shadow:0 0 16px rgba(255,59,48,.36);}
+.bgr{background:linear-gradient(135deg,var(--green),#00c6a2);color:#fff;box-shadow:0 0 16px rgba(48,209,88,.33);}
+.bc{background:linear-gradient(135deg,var(--cyan),#0099ff);color:#fff;box-shadow:0 0 16px rgba(0,245,255,.28);}
+.bsm{padding:7px 13px;font-size:11px;}
+.stit{font-family:'Black Han Sans',sans-serif;font-size:32px;background:linear-gradient(135deg,#fff,var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:5px;}
+.ssub{color:rgba(255,255,255,.36);font-size:13px;margin-bottom:24px;}
+.gbtns{display:flex;gap:9px;flex-wrap:wrap;}
+.gbtn{flex:1;min-width:80px;padding:16px;border-radius:13px;border:2px solid rgba(255,255,255,.1);background:transparent;cursor:pointer;font-size:28px;text-align:center;transition:all .28s cubic-bezier(.34,1.56,.64,1);}
+.gbtn.on{border-color:var(--hot);background:rgba(255,45,85,.1);box-shadow:var(--gh);transform:scale(1.06);}
+.gbtn span{display:block;font-size:11px;font-weight:700;margin-top:4px;color:rgba(255,255,255,.55);}
+.gbtn.on span{color:#fff;}
+.itags{display:flex;flex-wrap:wrap;gap:8px;margin:11px 0;}
+.itag{padding:6px 14px;border-radius:26px;border:2px solid rgba(255,255,255,.12);cursor:pointer;font-size:12px;font-weight:700;transition:all .26s cubic-bezier(.34,1.56,.64,1);user-select:none;}
+.itag.on{background:linear-gradient(135deg,var(--hot),var(--purple));border-color:transparent;color:#fff;box-shadow:var(--gh);transform:scale(1.06);}
+.itag:hover:not(.on){border-color:var(--hot);color:var(--hot);}
+.mbtig{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0;}
+.mbt{padding:8px 13px;border-radius:8px;border:2px solid rgba(255,255,255,.1);cursor:pointer;font-size:13px;font-weight:700;transition:all .22s;background:transparent;color:rgba(255,255,255,.45);font-family:'Space Mono',monospace;}
+.mbt.on{background:linear-gradient(135deg,var(--cyan),var(--purple));border-color:transparent;color:#fff;box-shadow:var(--gc);}
+.mbti-disp{font-family:'Space Mono',monospace;font-size:22px;color:var(--cyan);padding:8px 0;min-height:40px;letter-spacing:3px;}
+.sbar{display:flex;gap:13px;margin-bottom:24px;flex-wrap:wrap;}
+.stc{flex:1;min-width:110px;background:var(--card);border:1px solid var(--bdr);border-radius:13px;padding:16px;text-align:center;}
+.stcn{font-family:'Space Mono',monospace;font-size:28px;font-weight:700;}
+.stcl{font-size:10px;color:rgba(255,255,255,.36);margin-top:2px;}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;}
+.mc{background:var(--card);border:1px solid var(--bdr);border-radius:17px;padding:20px;backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:all .36s cubic-bezier(.34,1.56,.64,1);}
+.mc:hover{transform:translateY(-8px) scale(1.02);border-color:var(--hot);box-shadow:var(--gh),0 20px 52px rgba(255,45,85,.16);}
+.mct{display:flex;align-items:center;gap:13px;margin-bottom:13px;}
+.ava{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:2px solid rgba(255,255,255,.12);}
+.mname{font-size:16px;font-weight:900;}
+.mmeta{font-size:10px;color:rgba(255,255,255,.36);font-family:'Space Mono',monospace;margin-top:1px;}
+.csco{font-family:'Space Mono',monospace;font-size:24px;font-weight:700;background:linear-gradient(135deg,var(--hot),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.cbar{width:100%;height:6px;background:rgba(255,255,255,.07);border-radius:3px;margin:10px 0;overflow:hidden;}
+.cfill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--hot),var(--purple),var(--cyan));animation:cfa 1s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes cfa{0%{width:0!important;}}
+.tagl{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0;}
+.tag{padding:3px 8px;border-radius:16px;font-size:10px;font-weight:700;background:rgba(255,255,255,.07);color:rgba(255,255,255,.5);}
+.mbio{font-size:12px;color:rgba(255,255,255,.44);margin:7px 0;line-height:1.6;}
+.cacts{display:flex;gap:8px;margin-top:14px;}
+.pitem{background:var(--card);border:1px solid var(--bdr);border-radius:15px;padding:18px;display:flex;align-items:center;gap:14px;animation:si .38s ease;margin-bottom:12px;flex-wrap:wrap;}
+.pinfo{flex:1;}
+.pname{font-weight:900;font-size:15px;}
+.pmeta{font-size:11px;color:rgba(255,255,255,.38);font-family:'Space Mono',monospace;margin-top:3px;}
+.pacts{display:flex;gap:8px;flex-shrink:0;}
+.clayout{display:grid;grid-template-columns:280px 1fr;height:calc(100vh - 180px);gap:0;}
+@media(max-width:700px){.clayout{grid-template-columns:1fr;grid-template-rows:180px 1fr;}}
+.csidebar{border:1px solid var(--bdr);border-right:none;border-radius:18px 0 0 18px;background:var(--card);overflow-y:auto;}
+.cshdr{padding:18px;border-bottom:1px solid var(--bdr);font-family:'Black Han Sans',sans-serif;font-size:17px;}
+.cuitem{padding:13px 17px;display:flex;gap:11px;align-items:center;cursor:pointer;transition:background .18s;border-bottom:1px solid rgba(255,255,255,.03);}
+.cuitem:hover,.cuitem.on{background:rgba(255,45,85,.07);}
+.cuitem.on{border-left:3px solid var(--hot);}
+.odot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 7px rgba(48,209,88,.8);animation:blk 2s ease-in-out infinite;flex-shrink:0;}
+@keyframes blk{0%,100%{opacity:1;}50%{opacity:.3;}}
+.cmain{border:1px solid var(--bdr);border-radius:0 18px 18px 0;background:var(--card);display:flex;flex-direction:column;}
+.chdr{padding:17px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:13px;}
+.cmsgs{flex:1;overflow-y:auto;padding:17px;display:flex;flex-direction:column;gap:10px;}
+.cbbl{max-width:68%;padding:11px 15px;border-radius:16px;font-size:14px;line-height:1.55;animation:bbi .28s cubic-bezier(.34,1.56,.64,1);}
+@keyframes bbi{0%{opacity:0;transform:scale(.82) translateY(9px);}100%{opacity:1;transform:none;}}
+.bm{align-self:flex-end;background:linear-gradient(135deg,var(--hot),var(--purple));box-shadow:var(--gh);border-bottom-right-radius:4px;}
+.bo{align-self:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-bottom-left-radius:4px;}
+.bts{font-size:9px;color:rgba(255,255,255,.3);margin-top:2px;}
+.ciarea{padding:13px;border-top:1px solid var(--bdr);display:flex;gap:9px;}
+.cinp{flex:1;padding:11px 16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:22px;color:#fff;font-size:14px;font-family:'Noto Sans KR',sans-serif;outline:none;transition:all .25s;}
+.cinp:focus{border-color:var(--hot);box-shadow:0 0 0 2px rgba(255,45,85,.14);}
+.lbgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+@media(max-width:700px){.lbgrid{grid-template-columns:1fr;}}
+.lbc{background:var(--card);border:1px solid var(--bdr);border-radius:17px;overflow:hidden;}
+.lbhdr{padding:17px 21px;border-bottom:1px solid var(--bdr);font-family:'Black Han Sans',sans-serif;font-size:17px;}
+.lbrow{padding:13px 21px;display:flex;align-items:center;gap:13px;border-bottom:1px solid rgba(255,255,255,.03);transition:background .18s;animation:ri .38s ease both;}
+@keyframes ri{0%{opacity:0;transform:translateX(-18px);}100%{opacity:1;transform:none;}}
+.lbrow:hover{background:rgba(255,255,255,.03);}
+.lbrnk{font-family:'Space Mono',monospace;font-size:16px;font-weight:700;width:26px;text-align:center;}
+.r1{color:var(--yellow);text-shadow:0 0 14px rgba(255,214,10,.8);font-size:20px;}
+.r2{color:#c0c0c0;}.r3{color:#cd7f32;}
+.lbnm{flex:1;font-weight:700;font-size:13px;}
+.lbcnt{font-family:'Space Mono',monospace;font-size:11px;padding:3px 9px;border-radius:14px;background:rgba(255,45,85,.13);color:var(--hot);}
+.ncon{position:fixed;top:68px;right:16px;z-index:1000;display:flex;flex-direction:column;gap:9px;}
+.notif{padding:13px 17px;border-radius:12px;backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);min-width:250px;animation:nfi .44s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:11px;box-shadow:0 18px 55px rgba(0,0,0,.5);}
+@keyframes nfi{0%{opacity:0;transform:translateX(90px) scale(.82);}100%{opacity:1;transform:none;}}
+.ns{background:rgba(48,209,88,.13);border-color:rgba(48,209,88,.28);}
+.ne{background:rgba(255,59,48,.13);border-color:rgba(255,59,48,.28);}
+.ni{background:rgba(0,245,255,.09);border-color:rgba(0,245,255,.18);}
+.nw{background:rgba(255,214,10,.1);border-color:rgba(255,214,10,.24);}
+.nico{font-size:20px;flex-shrink:0;}
+.ntxt{font-size:12px;font-weight:700;}
+.movl{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.96);opacity:0;pointer-events:none;transition:opacity .45s;}
+.movl.show{opacity:1;pointer-events:all;}
+.mhrt{font-size:75px;animation:mpop .7s cubic-bezier(.34,1.56,.64,1) both;opacity:0;}
+@keyframes mpop{0%{opacity:0;transform:scale(0) rotate(-30deg);}60%{transform:scale(1.3) rotate(10deg);}100%{opacity:1;transform:scale(1) rotate(0deg);}}
+.mtxt{font-family:'Black Han Sans',sans-serif;font-size:55px;background:linear-gradient(135deg,var(--hot),var(--yellow),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:trz .7s .28s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes trz{0%{opacity:0;transform:translateY(36px);}100%{opacity:1;transform:none;}}
+.cfts{position:absolute;inset:0;pointer-events:none;}
+.cft{position:absolute;width:9px;height:9px;border-radius:2px;animation:cfll linear forwards;}
+@keyframes cfll{0%{opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+.sovl{position:fixed;inset:0;z-index:800;background:rgba(5,5,8,.98);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;pointer-events:none;transition:opacity .28s;}
+.sovl.show{opacity:1;pointer-events:all;}
+.srng{width:180px;height:180px;border-radius:50%;border:3px solid transparent;border-top-color:var(--hot);border-right-color:var(--purple);animation:spin 1s linear infinite;position:relative;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.srng::after{content:'💘';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:52px;animation:hb 1s ease-in-out infinite;}
+.stxt2{font-family:'Black Han Sans',sans-serif;font-size:22px;color:var(--pink);animation:tfd 1.4s ease-in-out infinite alternate;}
+@keyframes tfd{0%{opacity:.4;}100%{opacity:1;}}
+.sprog{width:280px;height:3px;background:rgba(255,255,255,.09);border-radius:2px;overflow:hidden;}
+.sb2{height:100%;width:0;background:linear-gradient(90deg,var(--hot),var(--purple));border-radius:2px;}
+.ssts{font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,.36);}
+.ldg{display:inline-block;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;}
+.empty{text-align:center;padding:55px 18px;color:rgba(255,255,255,.28);}
+.empty .ei{font-size:52px;margin-bottom:14px;opacity:.45;}
+.empty h3{font-size:18px;margin-bottom:6px;font-family:'Black Han Sans',sans-serif;}
+.rbdg{position:absolute;top:-5px;right:-5px;width:18px;height:18px;border-radius:50%;background:var(--hot);font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:var(--gh);animation:plsbdg 1.5s infinite;}
+@keyframes plsbdg{0%,100%{box-shadow:0 0 12px rgba(255,45,85,.5);}50%{box-shadow:0 0 26px rgba(255,45,85,.9);}}
+@keyframes reject{0%{transform:scale(1);}30%{transform:scale(.9) rotate(-6deg);}60%{transform:scale(.9) rotate(6deg);}100%{transform:scale(0) translateX(-180px);opacity:0;}}
+@keyframes accept{0%{transform:scale(1);}40%{transform:scale(1.06);}100%{transform:scale(0) translateX(180px);opacity:0;}}
+.rejecting{animation:reject .55s ease forwards;}
+.accepting{animation:accept .45s ease forwards;}
+.sqlcon{background:#000;border:1px solid rgba(0,245,255,.2);border-radius:14px;padding:18px;font-family:'Space Mono',monospace;font-size:12px;}
+.sqlinp{width:100%;background:transparent;border:none;outline:none;color:var(--cyan);font-family:'Space Mono',monospace;font-size:13px;resize:none;min-height:60px;}
+.sqlout{margin-top:14px;color:rgba(255,255,255,.75);white-space:pre-wrap;word-break:break-all;max-height:300px;overflow-y:auto;line-height:1.7;font-size:12px;}
+.movl2{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .28s;}
+.movl2.show{opacity:1;pointer-events:all;}
+.modal{background:#0e0e18;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:34px;max-width:480px;width:90%;transform:scale(.82) translateY(26px);transition:transform .38s cubic-bezier(.34,1.56,.64,1);max-height:85vh;overflow-y:auto;}
+.movl2.show .modal{transform:none;}
+.sqlmodal{max-width:720px;}
+.afeed{background:var(--card);border:1px solid var(--bdr);border-radius:14px;overflow:hidden;max-height:380px;overflow-y:auto;}
+.aitem{padding:11px 16px;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center;gap:11px;font-size:12px;animation:si .3s ease;}
+.atime{font-family:'Space Mono',monospace;font-size:9px;color:rgba(255,255,255,.28);flex-shrink:0;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:rgba(255,45,85,.35);border-radius:3px;}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="curR"></div>
+<div class="bgm"></div>
+<div class="bgg"></div>
+<div class="ptl" id="ptl"></div>
+
+<div id="app">
+  <div class="hdr">
+    <div class="logo">💘 LOVELABS</div>
+    <div id="hdrR" style="display:flex;gap:10px;align-items:center;">
+      <div style="padding:5px 11px;border-radius:16px;font-size:10px;font-weight:700;background:linear-gradient(135deg,var(--hot),var(--purple));box-shadow:var(--gh);">BETA</div>
+    </div>
+  </div>
+
+  <!-- AUTH -->
+  <div class="scr on" id="s-auth">
+    <div class="awrap">
+      <div>
+        <span class="ahi">💘</span>
+        <div class="aht">여친 100%<br>생성기</div>
+        <p class="ahp">AI가 분석한 완벽 매칭<br>이상형 입력하고 딱 맞는 상대 찾기<br>거절당하면? 그것도 스탯이야 ㅋㅋ</p>
+        <div class="hstats">
+          <div class="hsc"><div class="hscn" id="hs-u" style="color:var(--hot);">0</div><div class="hscl">총 유저</div></div>
+          <div class="hsc"><div class="hscn" id="hs-m" style="color:var(--purple);">0</div><div class="hscl">성사 커플</div></div>
+          <div class="hsc"><div class="hscn" id="hs-r" style="color:var(--cyan);">0</div><div class="hscl">총 거절 💀</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="atabs">
+          <div class="atb on" id="atb-l" onclick="swAuth('login')">🔐 로그인</div>
+          <div class="atb" id="atb-r" onclick="swAuth('reg')">✨ 회원가입</div>
+        </div>
+        <div id="f-login">
+          <div class="fg"><label class="fl">이메일</label><input class="fi" id="le" type="email" placeholder="user@example.com"></div>
+          <div class="fg"><label class="fl">비밀번호</label><input class="fi" id="lp" type="password" placeholder="••••••••"></div>
+          <button class="btn bp" onclick="doLogin()" id="lbtn">🔥 로그인</button>
+        </div>
+        <div id="f-reg" style="display:none;">
+          <div class="fg"><label class="fl">닉네임</label><input class="fi" id="rn" type="text" placeholder="멋진닉네임123"></div>
+          <div class="fg"><label class="fl">이메일</label><input class="fi" id="re" type="email" placeholder="user@example.com"></div>
+          <div class="fg"><label class="fl">비밀번호</label><input class="fi" id="rp" type="password" placeholder="••••••••"></div>
+          <button class="btn bp" onclick="doReg()" id="rbtn">💫 가입하기</button>
+        </div>
+        <div id="auth-err" style="margin-top:12px;color:var(--hot);font-size:12px;background:rgba(255,45,85,.08);border-radius:8px;padding:10px;display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="scr" id="s-profile">
+    <div style="max-width:680px;margin:0 auto;">
+      <div class="stit">내 프로필 설정 💫</div>
+      <div class="ssub">상세히 입력할수록 매칭률이 올라가요!</div>
+      <div class="card" style="margin-bottom:18px;">
+        <div class="fg"><label class="fl">성별</label>
+          <div class="gbtns">
+            <div class="gbtn" id="g-m" onclick="setG('남')">🙋‍♂️<span>남자</span></div>
+            <div class="gbtn" id="g-f" onclick="setG('여')">🙋‍♀️<span>여자</span></div>
+            <div class="gbtn" id="g-o" onclick="setG('기타')">🌈<span>기타</span></div>
+          </div>
+        </div>
+        <div class="fg"><label class="fl">나이</label><input class="fi" id="pa" type="number" placeholder="25" min="18" max="99"></div>
+        <div class="fg"><label class="fl">한줄 소개</label><textarea class="fi" id="pb" placeholder="나는 밤새 게임하고 라면 먹는걸 좋아해요..."></textarea></div>
+      </div>
+      <div class="card" style="margin-bottom:18px;">
+        <div class="fg"><label class="fl">내 MBTI</label>
+          <div class="mbti-disp" id="mbti-disp">????</div>
+          <div class="mbtig">
+            <div class="mbt" onclick="togMBTI(this,'E')">E</div><div class="mbt" onclick="togMBTI(this,'I')">I</div>
+            <div style="width:1px;background:rgba(255,255,255,.1);margin:0 3px;"></div>
+            <div class="mbt" onclick="togMBTI(this,'N')">N</div><div class="mbt" onclick="togMBTI(this,'S')">S</div>
+            <div style="width:1px;background:rgba(255,255,255,.1);margin:0 3px;"></div>
+            <div class="mbt" onclick="togMBTI(this,'F')">F</div><div class="mbt" onclick="togMBTI(this,'T')">T</div>
+            <div style="width:1px;background:rgba(255,255,255,.1);margin:0 3px;"></div>
+            <div class="mbt" onclick="togMBTI(this,'J')">J</div><div class="mbt" onclick="togMBTI(this,'P')">P</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:18px;">
+        <div class="fg"><label class="fl">이상형 특징 (복수선택)</label>
+          <div class="itags" id="itags">
+            <div class="itag" data-v="귀여운">🐱 귀여운</div><div class="itag" data-v="섹시한">🔥 섹시한</div>
+            <div class="itag" data-v="지적인">📚 지적인</div><div class="itag" data-v="유머있는">😂 유머있는</div>
+            <div class="itag" data-v="운동잘하는">💪 운동잘하는</div><div class="itag" data-v="예술적인">🎨 예술적인</div>
+            <div class="itag" data-v="게임좋아하는">🎮 게임</div><div class="itag" data-v="요리잘하는">🍳 요리</div>
+            <div class="itag" data-v="여행좋아하는">✈️ 여행</div><div class="itag" data-v="음악좋아하는">🎵 음악</div>
+            <div class="itag" data-v="카페글램">☕ 카페글램</div><div class="itag" data-v="조용한">🌙 조용한</div>
+            <div class="itag" data-v="활발한">⚡ 활발한</div><div class="itag" data-v="펫럽">🐾 펫럽</div>
+            <div class="itag" data-v="재력있는">💰 재력있는</div><div class="itag" data-v="키큰">📏 키큰</div>
+          </div>
+        </div>
+        <div class="fg"><label class="fl">이상형 상세 설명</label><textarea class="fi" id="pid" placeholder="나보다 키 크고 게임 같이 할 수 있는 사람..."></textarea></div>
+      </div>
+      <button class="btn bp" style="font-size:16px;padding:18px;" onclick="saveProf()">💘 매칭 시작!</button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="scr" id="s-main">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div class="stit" id="mwelcome">안녕하세요!</div>
+        <div class="ssub" style="margin-bottom:0;" id="msubtext">완벽한 상대를 찾고 있어요...</div>
+      </div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;">
+        <button class="btn bs bsm" onclick="showMainTab('matches')">💘 매칭</button>
+        <button class="btn bs bsm" style="position:relative;" onclick="showMainTab('requests')" id="reqbtn">
+          💌 받은신청 <div class="rbdg" id="rbdg" style="display:none;">0</div>
+        </button>
+        <button class="btn bs bsm" onclick="showMainTab('sent')">📤 보낸신청</button>
+        <button class="btn bc bsm" onclick="openSQL()">💻 SQL</button>
+        <button class="btn bs bsm" onclick="doScan()">🔄 새로고침</button>
+        <button class="btn bs bsm" onclick="goScreen('profile')">⚙️ 프로필</button>
+      </div>
+    </div>
+    <div class="sbar" id="mystats"></div>
+    <div id="main-panel"></div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="scr" id="s-chat">
+    <div class="stit" style="margin-bottom:18px;">💬 채팅</div>
+    <div class="clayout">
+      <div class="csidebar">
+        <div class="cshdr">💕 매칭 채팅</div>
+        <div id="culist"></div>
+      </div>
+      <div class="cmain">
+        <div class="chdr" id="chdr">
+          <div style="font-size:26px;">💬</div>
+          <div><div style="font-weight:900;font-size:15px;">채팅 상대 선택</div><div style="font-size:11px;color:rgba(255,255,255,.36);">매칭된 상대와 대화하세요</div></div>
+        </div>
+        <div class="cmsgs" id="cmsgs">
+          <div class="empty"><div class="ei">💌</div><h3>대화를 시작해보세요</h3></div>
+        </div>
+        <div class="ciarea">
+          <input class="cinp" id="cinp" placeholder="메시지 입력... 💬" onkeydown="if(event.key==='Enter')sendMsg()">
+          <button class="btn bp bsm" onclick="sendMsg()">🚀</button>
+          <button class="btn bs bsm" title="빠른 이모지" onclick="sendEmoji()">😘</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div class="scr" id="s-lb">
+    <div class="stit">🏆 명예의 전당 / 수치의 전당</div>
+    <div class="ssub" style="margin-bottom:24px;">누가 제일 차였나? 누가 제일 찼나? 다 공개됩니다 ㅋ</div>
+    <div class="lbgrid" id="lbgrid"></div>
+  </div>
+
+  <!-- ACTIVITY -->
+  <div class="scr" id="s-activity">
+    <div class="stit">⚡ 실시간 활동</div>
+    <div class="ssub" style="margin-bottom:24px;">지금 무슨 일이 일어나고 있나요?</div>
+    <div class="afeed" id="actfeed"></div>
+  </div>
+</div>
+
+<!-- SQL MODAL -->
+<div class="movl2" id="sqlmodal" onclick="if(event.target===this)closeModal('sqlmodal')">
+  <div class="modal sqlmodal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <div style="font-family:'Black Han Sans',sans-serif;font-size:22px;color:var(--cyan);">💻 SQL 콘솔</div>
+      <button class="btn bs bsm" onclick="closeModal('sqlmodal')">✕ 닫기</button>
+    </div>
+    <div class="sqlcon">
+      <div style="color:rgba(0,245,255,.45);font-size:10px;margin-bottom:8px;">-- AOAOBASE SQL · Ctrl+Enter 실행 --</div>
+      <textarea class="sqlinp" id="sqlinp" placeholder="SELECT * FROM ll_users;" onkeydown="if(event.ctrlKey&&event.key==='Enter')runSQL()"></textarea>
+      <div style="display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;">
+        <button class="btn bc bsm" onclick="runSQL()">▶ 실행</button>
+        <button class="btn bs bsm" onclick="setSQL('SELECT * FROM ll_users')">📋 유저 목록</button>
+        <button class="btn bs bsm" onclick="setSQL('SELECT * FROM ll_matches ORDER BY id DESC LIMIT 30')">💘 매칭 현황</button>
+        <button class="btn bs bsm" onclick="setSQL('SELECT * FROM ll_stats ORDER BY rejected_by DESC')">💀 거절 랭킹</button>
+        <button class="btn bs bsm" onclick="setSQL('SELECT * FROM ll_messages ORDER BY id DESC LIMIT 30')">💬 최근 채팅</button>
+        <button class="btn bs bsm" onclick="setSQL('SELECT * FROM ll_activity ORDER BY id DESC LIMIT 30')">⚡ 활동 로그</button>
+        <button class="btn bd bsm" onclick="document.getElementById(\'sqlinp\').value=\'\'">초기화</button>
+      </div>
+      <div id="sqlout" class="sqlout"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE VIEW MODAL -->
+<div class="movl2" id="pvmodal" onclick="if(event.target===this)closeModal('pvmodal')">
+  <div class="modal"><div id="pvinner"></div><div style="display:flex;gap:9px;margin-top:20px;flex-wrap:wrap;" id="pvacts"></div></div>
+</div>
+
+<!-- MATCH ANIM -->
+<div class="movl" id="movl" onclick="if(event.target===this)closeMatch()">
+  <div class="cfts" id="cfts"></div>
+  <div style="text-align:center;position:relative;z-index:2;">
+    <div class="mhrt">💘💘💘</div>
+    <div class="mtxt">IT'S A MATCH!</div>
+    <div style="font-size:17px;color:rgba(255,255,255,.55);margin-top:10px;" id="matchnames"></div>
+    <div style="margin-top:26px;display:flex;gap:13px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn bgr" onclick="goChat()">💬 채팅하러 가기</button>
+      <button class="btn bs" onclick="closeMatch()">계속 구경하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCAN -->
+<div class="sovl" id="sovl">
+  <div class="srng"></div>
+  <div class="stxt2" id="stxt2">이상형 분석 중...</div>
+  <div class="sprog"><div class="sb2" id="sb2"></div></div>
+  <div class="ssts" id="ssts2">프로필 읽는 중...</div>
+</div>
+
+<div class="ncon" id="ncon"></div>
+
+<script>
+// ============================================================
+// CONFIG
+// ============================================================
+const API = 'https://rozella-bractless-matilde.ngrok-free.dev';
+const APIKEY = 'sk_8sn-spI0PC6WgKnzJnUVKCj0OfcN1pQ0MX29vCH7cXQ';
+const MASTER_EMAIL = 'rladnwns54@gmail.com';
+const MASTER_PW = '1234567';
+let TOKEN='', MASTER_TOKEN='', ME='', MY_NAME='', MY_PROF=null;
+let CUR_CHAT=null, CUR_CHAT_NAME='', CHAT_IV=null;
+let SEL_GENDER='', MBTI_SEL={E:0,I:0,N:0,S:0,F:0,T:0,J:0,P:0};
+let EMOJI_IDX=0;
+const QUICK_EMOJIS=['😘','💕','🥰','😍','ㅋㅋㅋ','ㅠㅠ','ㄹㅇ?','대박','헐','🔥','💋','👀'];
+
+// ============================================================
+// CURSOR
+// ============================================================
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+setInterval(()=>{rx+=(mx-rx)*.14;ry+=(my-ry)*.14;curR.style.left=rx+'px';curR.style.top=ry+'px';},14);
+
+// ============================================================
+// PARTICLES
+// ============================================================
+(()=>{
+  const c=document.getElementById('ptl');
+  const cols=['rgba(255,45,85,.55)','rgba(191,90,242,.5)','rgba(0,245,255,.38)','rgba(255,214,10,.45)'];
+  for(let i=0;i<26;i++){
+    const p=document.createElement('div');p.className='p';
+    const s=Math.random()*5+2;
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;background:${cols[i%4]};animation-duration:${5+Math.random()*10}s;animation-delay:${Math.random()*12}s;`;
+    c.appendChild(p);
+  }
+})();
+
+// ============================================================
+// NOTIFY
+// ============================================================
+function notify(msg,type='i',icon='💬'){
+  const c=document.getElementById('ncon');
+  const n=document.createElement('div');
+  n.className=`notif n${type}`;
+  n.innerHTML=`<div class="nico">${icon}</div><div class="ntxt">${msg}</div>`;
+  c.appendChild(n);
+  setTimeout(()=>{n.style.opacity='0';n.style.transform='translateX(80px)';n.style.transition='all .32s';setTimeout(()=>n.remove(),340);},3800);
+}
+
+// ============================================================
+// API HELPERS
+// ============================================================
+// CORS FIX: HTML을 ngrok서버에서 서빙하면 CORS 자동 해결
+// 로컬파일로 열면 origin:null 이라 CORS 막힘
+// → 해결: 이 파일을 서버에 올려서 열기 (아래 안내 참고)
+// 마스터 토큰 획득 (공유 DB 접근용)
+async function ensureMasterToken(){
+  if(MASTER_TOKEN) return;
+  const r=await fetch(API+'/api/auth/login',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'true'},
+    mode:'cors', credentials:'omit',
+    body:JSON.stringify({email:MASTER_EMAIL,password:MASTER_PW})
+  });
+  const j=await r.json().catch(()=>({}));
+  if(j.token) MASTER_TOKEN=j.token;
+  console.log('[MASTER_TOKEN]', MASTER_TOKEN?'OK':'FAIL');
+}
+
+// SQL은 항상 마스터 토큰, Auth는 유저 토큰
+async function apiFetch(method,path,body,useMaster=false){
+  try{
+    const h={'Content-Type':'application/json','ngrok-skip-browser-warning':'true'};
+    // SQL 실행은 마스터 계정 DB 사용, 그 외는 유저 토큰
+    const isSql = path==='/api/sql/execute';
+    if(isSql){
+      await ensureMasterToken();
+      h['Authorization']='Bearer '+MASTER_TOKEN;
+    } else if(TOKEN){
+      h['Authorization']='Bearer '+TOKEN;
+    }
+    const opts={method,headers:h,mode:'cors',credentials:'omit'};
+    if(body)opts.body=JSON.stringify(body);
+    const r=await fetch(API+path,opts);
+    const txt=await r.text();
+    try{return JSON.parse(txt);}catch{return {success:false,_raw:txt.substring(0,200)};}
+  }catch(e){
+    console.error('FETCH ERR',path,e);
+    return {success:false,error:String(e)};
+  }
+}
+
+// SQL helper — escape quotes, never throw
+function esc(s){return String(s==null?'':s).replace(/'/g,"''").replace(/[\r\n]/g,' ');}
+
+async function sql(q){
+  try{
+    const r=await apiFetch('POST','/api/sql/execute',{sql:q});
+    if(r&&!r.success)console.warn('[SQL]',q.substring(0,80),r);
+    return r||{success:false,data:[]};
+  }catch(e){console.error('[SQL ERR]',e);return {success:false,data:[]};}
+}
+
+function sqlData(r){return(r&&r.success&&Array.isArray(r.data))?r.data:[];}
+
+// ============================================================
+// DB INIT
+// ============================================================
+async function initDB(){
+  // run each CREATE separately, log but don't fail
+  const qs=[
+    `CREATE TABLE IF NOT EXISTS ll_users (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT UNIQUE NOT NULL, name TEXT NOT NULL, gender TEXT DEFAULT '', age INTEGER DEFAULT 0, bio TEXT DEFAULT '', mbti TEXT DEFAULT '', ideal_tags TEXT DEFAULT '', ideal_desc TEXT DEFAULT '', emoji TEXT DEFAULT '🌸', created_at TEXT DEFAULT (datetime('now')))`,
+    `CREATE TABLE IF NOT EXISTS ll_matches (id INTEGER PRIMARY KEY AUTOINCREMENT, from_email TEXT NOT NULL, to_email TEXT NOT NULL, status TEXT DEFAULT 'pending', score INTEGER DEFAULT 0, created_at TEXT DEFAULT (datetime('now')))`,
+    `CREATE TABLE IF NOT EXISTS ll_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, from_email TEXT NOT NULL, to_email TEXT NOT NULL, message TEXT NOT NULL, created_at TEXT DEFAULT (datetime('now')))`,
+    `CREATE TABLE IF NOT EXISTS ll_stats (email TEXT PRIMARY KEY, sent INTEGER DEFAULT 0, received INTEGER DEFAULT 0, accepted INTEGER DEFAULT 0, rejected_by INTEGER DEFAULT 0, rejected_others INTEGER DEFAULT 0)`,
+    `CREATE TABLE IF NOT EXISTS ll_activity (id INTEGER PRIMARY KEY AUTOINCREMENT, msg TEXT NOT NULL, emoji TEXT DEFAULT '💘', created_at TEXT DEFAULT (datetime('now')))`
+  ];
+  for(const q of qs)await sql(q);
+  console.log('[DB] Tables ready');
+}
+
+// ============================================================
+// AUTH
+// ============================================================
+function swAuth(t){
+  document.getElementById('atb-l').classList.toggle('on',t==='login');
+  document.getElementById('atb-r').classList.toggle('on',t==='reg');
+  document.getElementById('f-login').style.display=t==='login'?'block':'none';
+  document.getElementById('f-reg').style.display=t==='reg'?'block':'none';
+  document.getElementById('auth-err').style.display='none';
+}
+function authErr(m){const e=document.getElementById('auth-err');e.textContent=m;e.style.display='block';}
+
+async function doLogin(){
+  const em=document.getElementById('le').value.trim();
+  const pw=document.getElementById('lp').value;
+  if(!em||!pw)return authErr('이메일과 비밀번호를 입력해주세요');
+  const btn=document.getElementById('lbtn');
+  btn.innerHTML='<div class="ldg"></div>';btn.disabled=true;
+  const r=await apiFetch('POST','/api/auth/login',{email:em,password:pw});
+  btn.innerHTML='🔥 로그인';btn.disabled=false;
+  console.log('[LOGIN]',r);
+  if(r&&r.token){
+    TOKEN=r.token;
+    ME=r.email||r.data?.email||em;
+    sessionStorage.setItem('ll_t',TOKEN);sessionStorage.setItem('ll_e',ME);
+    console.log('[LOGIN_ME]', ME);
+    await onLogin();
+  }else authErr('로그인 실패: '+(r.message||r.error||JSON.stringify(r)));
+}
+
+async function doReg(){
+  const nm=document.getElementById('rn').value.trim();
+  const em=document.getElementById('re').value.trim();
+  const pw=document.getElementById('rp').value;
+  if(!nm||!em||!pw)return authErr('모든 항목을 입력해주세요');
+  const btn=document.getElementById('rbtn');
+  btn.innerHTML='<div class="ldg"></div>';btn.disabled=true;
+  const r=await apiFetch('POST','/api/admin/users',{email:em,password:pw,role:'user',name:nm});
+  btn.innerHTML='💫 가입하기';btn.disabled=false;
+  console.log('[REG]',r);
+  if(r&&(r.success||r.id||r.userId)){
+    notify('가입 완료! 로그인해주세요 🎉','s','✅');
+    swAuth('login');
+    document.getElementById('le').value=em;
+    document.getElementById('lp').focus();
+  }else authErr('가입 실패: '+(r.message||r.error||JSON.stringify(r)));
+}
+
+// ============================================================
+// POST-LOGIN
+// ============================================================
+async function onLogin(){
+  await initDB();
+  // get current user info
+  const me=await apiFetch('GET','/api/auth/me');
+  console.log('[ME]', JSON.stringify(me));
+  // /api/auth/me 가 email 안 줄 수도 있음 - 여러 필드 시도
+  if(me&&me.email) ME=me.email;
+  else if(me&&me.data&&me.data.email) ME=me.data.email;
+  // ME가 여전히 없으면 sessionStorage에서 복원
+  if(!ME) ME=sessionStorage.getItem('ll_e')||'';
+  console.log('[ME_FINAL]', ME);
+
+  // ensure stats row exists
+  await sql(`INSERT OR IGNORE INTO ll_stats (email) VALUES ('${esc(ME)}')`);
+
+  // check if user profile exists in ll_users
+  const pr=await sql(`SELECT * FROM ll_users WHERE email='${esc(ME)}' LIMIT 1`);
+  const prof=sqlData(pr);
+  console.log('[PROFILE CHECK]',pr,'rows:',prof.length);
+
+  if(prof.length>0){
+    MY_PROF=prof[0];
+    MY_NAME=MY_PROF.name||ME.split('@')[0];
+  }else{
+    // try to grab name from end-users list
+    const eu=await apiFetch('GET','/api/end-users');
+    let nm=ME.split('@')[0];
+    if(Array.isArray(eu)){const u=eu.find(x=>x.email===ME);if(u&&u.name)nm=u.name;}
+    MY_NAME=nm;
+  }
+
+  // render nav
+  document.getElementById('hdrR').innerHTML=`
+    <div class="navt">
+      <div class="nt on" id="n0" onclick="navTo('main',this)">💘 매칭</div>
+      <div class="nt" id="n1" onclick="navTo('chat',this)">💬 채팅</div>
+      <div class="nt" id="n2" onclick="navTo('lb',this)">🏆 랭킹</div>
+      <div class="nt" id="n3" onclick="navTo('activity',this);loadActivity()">⚡ 활동</div>
+    </div>
+    <div style="padding:5px 11px;border-radius:14px;font-size:11px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);cursor:pointer;" onclick="goScreen('profile')">⚙️ ${MY_NAME}</div>
+  `;
+
+  // start polling
+  clearInterval(CHAT_IV);
+  CHAT_IV=setInterval(async()=>{
+    await loadPendingBadge();
+    if(CUR_CHAT)await loadMsgs(false);
+  },4000);
+
+  if(MY_PROF){await enterMain();}
+  else{goScreen('profile');notify('프로필을 먼저 설정해주세요! 💘','i','💘');}
+
+  await loadHeroStats();
+}
+
+function navTo(screen,el){
+  document.querySelectorAll('.nt').forEach(n=>n.classList.remove('on'));
+  el.classList.add('on');
+  goScreen(screen);
+  if(screen==='lb')loadLB();
+  if(screen==='chat')loadChatList();
+}
+
+// ============================================================
+// SCREEN
+// ============================================================
+function goScreen(name){
+  document.querySelectorAll('.scr').forEach(s=>{s.classList.remove('on');s.style.display='none';});
+  const s=document.getElementById('s-'+name);
+  if(s){s.style.display='block';requestAnimationFrame(()=>s.classList.add('on'));}
+}
+
+// ============================================================
+// PROFILE
+// ============================================================
+function setG(g){
+  SEL_GENDER=g;
+  ['m','f','o'].forEach(x=>document.getElementById('g-'+x).classList.remove('on'));
+  const map={남:'m',여:'f',기타:'o'};
+  document.getElementById('g-'+map[g]).classList.add('on');
+}
+
+const MBTI_OPP={E:'I',I:'E',N:'S',S:'N',F:'T',T:'F',J:'P',P:'J'};
+function togMBTI(el,l){
+  MBTI_SEL[l]=MBTI_SEL[l]?0:1;
+  if(MBTI_SEL[l]&&MBTI_OPP[l])MBTI_SEL[MBTI_OPP[l]]=0;
+  document.querySelectorAll('.mbt').forEach(b=>b.classList.toggle('on',!!MBTI_SEL[b.textContent.trim()]));
+  const m=['EI','NS','FT','JP'].map(p=>MBTI_SEL[p[0]]?p[0]:MBTI_SEL[p[1]]?p[1]:'?').join('');
+  document.getElementById('mbti-disp').textContent=m;
+}
+
+document.querySelectorAll('.itag').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('on')));
+
+async function saveProf(){
+  if(!SEL_GENDER)return notify('성별을 선택해주세요','e','⚠️');
+  if(!ME){ME=sessionStorage.getItem('ll_e')||'';} 
+  if(!ME)return notify('로그인 정보 오류, 다시 로그인해주세요','e','⚠️');
+  const age=parseInt(document.getElementById('pa').value)||0;
+  const bio=document.getElementById('pb').value||'';
+  const desc=document.getElementById('pid').value||'';
+  const tags=Array.from(document.querySelectorAll('.itag.on')).map(t=>t.dataset.v).join(',');
+  const mbti=document.getElementById('mbti-disp').textContent.replace(/\?/g,'');
+  const emojis=['🌸','🔥','💫','⚡','🌙','🎯','💎','🦋','🌊','🎪'];
+  const emoji=emojis[Math.floor(Math.random()*emojis.length)];
+
+  console.log('[SAVE_PROF] ME='+ME+' NAME='+MY_NAME+' GENDER='+SEL_GENDER);
+
+  // check existing
+  const ex=await sql(`SELECT id FROM ll_users WHERE email='${esc(ME)}' LIMIT 1`);
+  const exists=sqlData(ex).length>0;
+  let res;
+  if(exists){
+    res=await sql(`UPDATE ll_users SET name='${esc(MY_NAME)}',gender='${esc(SEL_GENDER)}',age=${age},bio='${esc(bio)}',mbti='${esc(mbti)}',ideal_tags='${esc(tags)}',ideal_desc='${esc(desc)}' WHERE email='${esc(ME)}'`);
+  }else{
+    res=await sql(`INSERT INTO ll_users (email,name,gender,age,bio,mbti,ideal_tags,ideal_desc,emoji) VALUES ('${esc(ME)}','${esc(MY_NAME)}','${esc(SEL_GENDER)}',${age},'${esc(bio)}','${esc(mbti)}','${esc(tags)}','${esc(desc)}','${emoji}')`);
+  }
+  console.log('[SAVE_PROF_RESULT]', JSON.stringify(res));
+  const r2=await sql(`SELECT * FROM ll_users WHERE email='${esc(ME)}' LIMIT 1`);
+  const d=sqlData(r2);
+  console.log('[AFTER_SAVE]', JSON.stringify(d));
+  if(d.length>0){MY_PROF=d[0];notify('프로필 저장 완료! 💘','s','✅');await enterMain();}
+  else notify('저장 실패: '+JSON.stringify(res),'e','❌');
+}
+
+// ============================================================
+// MAIN
+// ============================================================
+async function enterMain(){
+  goScreen('main');
+  document.getElementById('mwelcome').textContent=`안녕, ${MY_NAME}! 💘`;
+  await Promise.all([loadMyStats(),loadMatches(),loadPendingBadge(),loadLB(),loadChatList()]);
+}
+
+// ============================================================
+// TAB SWITCH
+// ============================================================
+function showMainTab(tab){
+  if(tab==='matches')loadMatches();
+  else if(tab==='requests')loadRequests();
+  else if(tab==='sent')loadSent();
+}
+
+// ============================================================
+// STATS
+// ============================================================
+async function loadMyStats(){
+  const r=await sql(`SELECT * FROM ll_stats WHERE email='${esc(ME)}' LIMIT 1`);
+  const s=sqlData(r)[0]||{sent:0,received:0,accepted:0,rejected_by:0,rejected_others:0};
+  const G=['linear-gradient(135deg,#ff2d55,#ff6b9d)','linear-gradient(135deg,#bf5af2,#7d5af2)','linear-gradient(135deg,#00f5ff,#0099ff)','linear-gradient(135deg,#ffd60a,#ff9500)','linear-gradient(135deg,#30d158,#00c6a2)'];
+  const items=[{l:'보낸 신청',v:s.sent||0,g:G[0]},{l:'받은 신청',v:s.received||0,g:G[1]},{l:'성사 💘',v:s.accepted||0,g:G[2]},{l:'차인 횟수 💀',v:s.rejected_by||0,g:G[3]},{l:'내가 찬',v:s.rejected_others||0,g:G[4]}];
+  document.getElementById('mystats').innerHTML=items.map(i=>`<div class="stc"><div class="stcn" style="background:${i.g};-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${i.v}</div><div class="stcl">${i.l}</div></div>`).join('');
+}
+
+// ============================================================
+// SCORE
+// ============================================================
+function calcScore(me,other){
+  let s=50;
+  if(me&&other){
+    const compat={E:['I','E'],I:['I','E'],N:['N'],S:['S'],F:['F'],T:['T'],J:['J','P'],P:['P','J']};
+    if(me.mbti&&other.mbti){
+      let m=0;
+      for(let i=0;i<Math.min(me.mbti.length,other.mbti.length);i++){const c=compat[me.mbti[i]];if(c&&c.includes(other.mbti[i]))m++;}
+      s+=m*6;
+    }
+    if(me.ideal_tags&&other.ideal_tags){
+      const mt=(me.ideal_tags||'').split(',').filter(Boolean);
+      const ot=(other.ideal_tags||'').split(',').filter(Boolean);
+      s+=mt.filter(t=>ot.includes(t)).length*9;
+    }
+  }
+  s+=Math.floor(Math.random()*10)-3;
+  return Math.min(99,Math.max(25,s));
+}
+
+// ============================================================
+// LOAD MATCHES — no JOIN, step by step
+// ============================================================
+async function loadMatches(){
+  const panel=document.getElementById('main-panel');
+  panel.innerHTML='<div style="text-align:center;padding:50px;"><div class="ldg" style="width:36px;height:36px;border-width:3px;"></div><div style="margin-top:14px;font-size:13px;color:rgba(255,255,255,.3);">유저 목록 불러오는 중...</div></div>';
+
+  // Step 1: get ALL users from ll_users
+  const r=await sql(`SELECT * FROM ll_users`);
+  console.log('[ALL USERS]',r);
+
+  if(!r||!r.success){
+    panel.innerHTML=`<div class="empty"><div class="ei">⚠️</div><h3>DB 오류</h3><p style="font-size:11px;font-family:'Space Mono',monospace;color:rgba(255,255,255,.3);">${JSON.stringify(r).substring(0,200)}</p><button class="btn bs" style="margin-top:16px;" onclick="initDB().then(loadMatches)">DB 초기화 후 재시도</button></div>`;
+    return;
+  }
+
+  const allUsers=r.data||[];
+  console.log('[TOTAL USERS]',allUsers.length);
+
+  if(allUsers.length===0){
+    panel.innerHTML=`<div class="empty"><div class="ei">🔍</div><h3>아직 등록된 유저가 없어요</h3><p>회원가입 후 프로필을 설정하면 여기 나와요!</p></div>`;
+    return;
+  }
+
+  // Step 2: filter out myself
+  const others=allUsers.filter(u=>u.email!==ME);
+  console.log('[OTHER USERS]',others.length);
+
+  if(others.length===0){
+    panel.innerHTML=`<div class="empty"><div class="ei">🙋</div><h3>나 혼자네요 ㅠㅠ</h3><p>친구를 초대해보세요!</p></div>`;
+    return;
+  }
+
+  // Step 3: get what I've already done
+  const mr=await sql(`SELECT to_email,status FROM ll_matches WHERE from_email='${esc(ME)}'`);
+  const doneMap={};
+  sqlData(mr).forEach(x=>{doneMap[x.to_email]=x.status;});
+  console.log('[DONE MAP]',doneMap);
+
+  // Step 4: candidates = others not in done
+  const candidates=others.filter(u=>!doneMap[u.email]);
+  console.log('[CANDIDATES]',candidates.length);
+
+  if(candidates.length===0){
+    panel.innerHTML=`<div class="empty"><div class="ei">💘</div><h3>모두에게 신청했어요!</h3><p>새 유저가 오길 기다려요~</p><button class="btn bs" style="margin-top:16px;" onclick="doScan()">🔄 새로고침</button></div>`;
+    return;
+  }
+
+  // Step 5: render cards
+  panel.innerHTML=`<div class="mgrid">${candidates.map(u=>{
+    const score=calcScore(MY_PROF,u);
+    const tags=(u.ideal_tags||'').split(',').filter(Boolean);
+    const cid='mc_'+encodeURIComponent(u.email).replace(/%/g,'X');
+    return `<div class="mc" id="${cid}">
+      <div class="mct">
+        <div class="ava" style="background:linear-gradient(135deg,var(--hot),var(--purple));cursor:pointer;" onclick="showProf('${esc(u.email)}')" title="프로필 보기">${u.emoji||'🌸'}</div>
+        <div style="flex:1;">
+          <div class="mname">${u.name}</div>
+          <div class="mmeta">${u.gender||'?'} · ${u.age||'?'}세 · ${u.mbti||'?'}</div>
+        </div>
+        <div style="text-align:right;cursor:pointer;" onclick="showProf('${esc(u.email)}')">
+          <div class="csco">${score}%</div>
+          <div style="font-size:9px;color:rgba(255,255,255,.26);">호환도</div>
+        </div>
+      </div>
+      <div class="cbar"><div class="cfill" style="width:${score}%;"></div></div>
+      ${u.bio?`<div class="mbio">"${(u.bio||'').substring(0,55)}${(u.bio||'').length>55?'...':''}"</div>`:''}
+      <div class="tagl">${tags.slice(0,5).map(t=>`<div class="tag">${t}</div>`).join('')}</div>
+      <div class="cacts">
+        <button class="btn bgr bsm" style="flex:1;" onclick="sendReq('${esc(u.email)}',${score},'${esc(u.name)}','${cid}')">💘 신청</button>
+        <button class="btn bd bsm" style="flex:1;" onclick="rejectUser('${esc(u.email)}','${esc(u.name)}','${cid}')">💨 차기</button>
+        <button class="btn bs bsm" onclick="showProf('${esc(u.email)}')">👁</button>
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+  notify(`${candidates.length}명 발견! 👀`,'i','🔍');
+}
+
+// ============================================================
+// PROFILE VIEW
+// ============================================================
+async function showProf(email){
+  const r=await sql(`SELECT * FROM ll_users WHERE email='${esc(email)}' LIMIT 1`);
+  const d=sqlData(r);
+  if(!d.length)return notify('프로필 로드 실패','e','⚠️');
+  const u=d[0];
+  const score=calcScore(MY_PROF,u);
+  const tags=(u.ideal_tags||'').split(',').filter(Boolean);
+  document.getElementById('pvinner').innerHTML=`
+    <div style="text-align:center;margin-bottom:20px;">
+      <div class="ava" style="width:80px;height:80px;font-size:38px;margin:0 auto 13px;background:linear-gradient(135deg,var(--hot),var(--purple));">${u.emoji||'🌸'}</div>
+      <div style="font-family:'Black Han Sans',sans-serif;font-size:24px;">${u.name}</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.38);margin-top:3px;font-family:'Space Mono',monospace;">${u.gender||'?'} · ${u.age||'?'}세 · ${u.mbti||'MBTI미설정'}</div>
+      <div style="margin-top:12px;font-family:'Space Mono',monospace;font-size:36px;font-weight:700;background:linear-gradient(135deg,var(--hot),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${score}%</div>
+      <div style="font-size:10px;color:rgba(255,255,255,.3);">나와의 호환도</div>
+    </div>
+    ${u.bio?`<div style="background:rgba(255,255,255,.05);border-radius:10px;padding:13px;font-size:13px;color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:13px;">"${u.bio}"</div>`:''}
+    ${tags.length?`<div class="tagl" style="margin-bottom:13px;">${tags.map(t=>`<div class="tag" style="padding:5px 11px;font-size:11px;">${t}</div>`).join('')}</div>`:''}
+    ${u.ideal_desc?`<div style="font-size:12px;color:rgba(255,255,255,.34);line-height:1.7;border-top:1px solid rgba(255,255,255,.07);padding-top:12px;"><span style="color:rgba(255,255,255,.5);font-weight:700;">이상형:</span> ${u.ideal_desc}</div>`:''}
+  `;
+  // check status
+  const ex=await sql(`SELECT status FROM ll_matches WHERE from_email='${esc(ME)}' AND to_email='${esc(email)}' LIMIT 1`);
+  const st=sqlData(ex)[0]?.status;
+  const cid='mc_'+encodeURIComponent(email).replace(/%/g,'X');
+  const SM={pending:'⏳ 대기중',accepted:'💘 매칭됨',rejected:'💀 거절당함',rejected_by_me:'👊 내가 차버림'};
+  document.getElementById('pvacts').innerHTML=st
+    ?`<div style="font-size:13px;color:rgba(255,255,255,.4);padding:10px;">상태: ${SM[st]||st}</div>`
+    :`<button class="btn bgr" style="flex:1;" onclick="sendReq('${esc(email)}',${score},'${esc(u.name)}','${cid}');closeModal('pvmodal')">💘 신청하기</button>
+      <button class="btn bd" onclick="rejectUser('${esc(email)}','${esc(u.name)}','${cid}');closeModal('pvmodal')">💨 차기</button>
+      <button class="btn bs" onclick="closeModal('pvmodal')">닫기</button>`;
+  document.getElementById('pvmodal').classList.add('show');
+}
+
+// ============================================================
+// SEND / REJECT
+// ============================================================
+async function sendReq(email,score,name,cid){
+  const ex=await sql(`SELECT id FROM ll_matches WHERE from_email='${esc(ME)}' AND to_email='${esc(email)}' LIMIT 1`);
+  if(sqlData(ex).length>0)return notify('이미 신청했어요!','w','⚠️');
+  await sql(`INSERT INTO ll_matches (from_email,to_email,status,score) VALUES ('${esc(ME)}','${esc(email)}','pending',${score})`);
+  await sql(`UPDATE ll_stats SET sent=sent+1 WHERE email='${esc(ME)}'`);
+  await sql(`INSERT OR IGNORE INTO ll_stats (email) VALUES ('${esc(email)}')`);
+  await sql(`UPDATE ll_stats SET received=received+1 WHERE email='${esc(email)}'`);
+  await addAct(`💘 ${MY_NAME}님이 ${name}님에게 신청했어요!`,'💘');
+  notify(`${name}님에게 💘 신청 완료!`,'s','💘');
+  const card=document.getElementById(cid);
+  if(card){card.classList.add('accepting');setTimeout(()=>card.remove(),450);}
+  await loadMyStats();
+}
+
+async function rejectUser(email,name,cid){
+  await sql(`INSERT OR IGNORE INTO ll_matches (from_email,to_email,status,score) VALUES ('${esc(ME)}','${esc(email)}','rejected_by_me',0)`);
+  await sql(`UPDATE ll_stats SET rejected_others=rejected_others+1 WHERE email='${esc(ME)}'`);
+  notify(`${name}님을 👊 차버렸어요`,'i','💨');
+  const card=document.getElementById(cid);
+  if(card){card.classList.add('rejecting');setTimeout(()=>card.remove(),560);}
+}
+
+// ============================================================
+// PENDING
+// ============================================================
+async function loadPendingBadge(){
+  const r=await sql(`SELECT COUNT(*) as cnt FROM ll_matches WHERE to_email='${esc(ME)}' AND status='pending'`);
+  const cnt=sqlData(r)[0]?.cnt||0;
+  const b=document.getElementById('rbdg');
+  if(b){b.style.display=cnt>0?'flex':'none';b.textContent=cnt;}
+}
+
+async function loadRequests(){
+  const panel=document.getElementById('main-panel');
+  panel.innerHTML='<div style="text-align:center;padding:40px;"><div class="ldg"></div></div>';
+  const r=await sql(`SELECT * FROM ll_matches WHERE to_email='${esc(ME)}' AND status='pending' ORDER BY id DESC`);
+  const rows=sqlData(r);
+  if(!rows.length){panel.innerHTML=`<div class="empty"><div class="ei">💌</div><h3>받은 신청이 없어요</h3></div>`;return;}
+  // fetch sender info one by one (no JOIN)
+  const items=[];
+  for(const row of rows){
+    const ur=await sql(`SELECT * FROM ll_users WHERE email='${esc(row.from_email)}' LIMIT 1`);
+    items.push({...row,u:sqlData(ur)[0]||null});
+  }
+  panel.innerHTML=items.map(item=>{
+    const u=item.u;
+    const nm=u?u.name:item.from_email;
+    const emoji=u?u.emoji:'🌸';
+    return `<div class="pitem" id="pr${item.id}">
+      <div class="ava" style="background:linear-gradient(135deg,var(--hot),var(--purple));cursor:pointer;" onclick="showProf('${esc(item.from_email)}')">${emoji}</div>
+      <div class="pinfo">
+        <div class="pname">${nm}</div>
+        <div class="pmeta">${u?`${u.gender||'?'} · ${u.age||'?'}세 · ${u.mbti||'?'}`:item.from_email} · 호환도 ${item.score}%</div>
+        ${u&&u.bio?`<div style="font-size:11px;color:rgba(255,255,255,.34);margin-top:3px;">"${(u.bio||'').substring(0,45)}..."</div>`:''}
+      </div>
+      <div class="pacts">
+        <button class="btn bgr bsm" onclick="acceptReq(${item.id},'${esc(item.from_email)}','${esc(nm)}')">✅ 수락</button>
+        <button class="btn bd bsm" onclick="denyReq(${item.id},'${esc(item.from_email)}','${esc(nm)}')">❌ 거절</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function acceptReq(matchId,fromEmail,fromName){
+  await sql(`UPDATE ll_matches SET status='accepted' WHERE id=${matchId}`);
+  await sql(`UPDATE ll_stats SET accepted=accepted+1 WHERE email='${esc(ME)}'`);
+  await sql(`INSERT OR IGNORE INTO ll_stats (email) VALUES ('${esc(fromEmail)}')`);
+  await sql(`UPDATE ll_stats SET accepted=accepted+1 WHERE email='${esc(fromEmail)}'`);
+  await addAct(`💘 ${MY_NAME}님과 ${fromName}님이 커플 됐어요!`,'💘');
+  document.getElementById('matchnames').textContent=`${MY_NAME} 💘 ${fromName}`;
+  spawnConf();document.getElementById('movl').classList.add('show');
+  document.getElementById('pr'+matchId)?.remove();
+  await Promise.all([loadMyStats(),loadChatList(),loadPendingBadge(),loadLB()]);
+}
+
+async function denyReq(matchId,fromEmail,fromName){
+  await sql(`UPDATE ll_matches SET status='rejected' WHERE id=${matchId}`);
+  await sql(`INSERT OR IGNORE INTO ll_stats (email) VALUES ('${esc(fromEmail)}')`);
+  await sql(`UPDATE ll_stats SET rejected_by=rejected_by+1 WHERE email='${esc(fromEmail)}'`);
+  await sql(`UPDATE ll_stats SET rejected_others=rejected_others+1 WHERE email='${esc(ME)}'`);
+  await addAct(`💀 ${fromName}님이 ${MY_NAME}님에게 거절당했어요...`,'💀');
+  notify(`${fromName}님을 거절했어요 💀`,'i','👊');
+  document.getElementById('pr'+matchId)?.remove();
+  await Promise.all([loadMyStats(),loadPendingBadge(),loadLB()]);
+}
+
+// ============================================================
+// SENT
+// ============================================================
+async function loadSent(){
+  const panel=document.getElementById('main-panel');
+  panel.innerHTML='<div style="text-align:center;padding:40px;"><div class="ldg"></div></div>';
+  const r=await sql(`SELECT * FROM ll_matches WHERE from_email='${esc(ME)}' ORDER BY id DESC`);
+  const rows=sqlData(r);
+  if(!rows.length){panel.innerHTML=`<div class="empty"><div class="ei">📤</div><h3>보낸 신청이 없어요</h3></div>`;return;}
+  const items=[];
+  for(const row of rows){
+    const ur=await sql(`SELECT name,emoji,gender,age FROM ll_users WHERE email='${esc(row.to_email)}' LIMIT 1`);
+    items.push({...row,u:sqlData(ur)[0]||null});
+  }
+  const SM={pending:'⏳ 대기중',accepted:'💘 성사!',rejected:'💀 거절당함',rejected_by_me:'👊 내가 찬'};
+  const SC={pending:'rgba(255,214,10,.09)',accepted:'rgba(48,209,88,.09)',rejected:'rgba(255,59,48,.09)',rejected_by_me:'rgba(255,255,255,.04)'};
+  panel.innerHTML=`<div style="display:flex;flex-direction:column;gap:11px;">${items.map(it=>`
+    <div style="background:${SC[it.status]||SC.rejected_by_me};border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:14px;display:flex;align-items:center;gap:12px;">
+      <div class="ava" style="width:44px;height:44px;font-size:18px;background:linear-gradient(135deg,var(--hot),var(--purple));cursor:pointer;" onclick="showProf('${esc(it.to_email)}')">${it.u?it.u.emoji:'🌸'}</div>
+      <div style="flex:1;"><div style="font-weight:900;font-size:14px;">${it.u?it.u.name:it.to_email}</div><div style="font-size:10px;color:rgba(255,255,255,.36);font-family:'Space Mono',monospace;">${it.u?`${it.u.gender||'?'} · ${it.u.age||'?'}세`:''} · 호환도 ${it.score}%</div></div>
+      <div style="font-size:12px;font-weight:700;">${SM[it.status]||it.status}</div>
+    </div>
+  `).join('')}</div>`;
+}
+
+// ============================================================
+// MATCH ANIM
+// ============================================================
+function spawnConf(){
+  const c=document.getElementById('cfts');c.innerHTML='';
+  const cols=['#ff2d55','#bf5af2','#00f5ff','#ffd60a','#30d158','#ff6b9d'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');el.className='cft';
+    el.style.cssText=`left:${Math.random()*100}%;top:${-15+Math.random()*20}px;background:${cols[i%6]};width:${6+Math.random()*7}px;height:${6+Math.random()*7}px;animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*.5}s;border-radius:${Math.random()>.5?'50%':'2px'};`;
+    c.appendChild(el);
+  }
+}
+function closeMatch(){document.getElementById('movl').classList.remove('show');}
+function goChat(){closeMatch();navTo('chat',document.getElementById('n1')||{classList:{add:()=>{},remove:()=>{}}});loadChatList();}
+
+// ============================================================
+// CHAT
+// ============================================================
+async function loadChatList(){
+  const list=document.getElementById('culist');
+  const r=await sql(`SELECT * FROM ll_matches WHERE (from_email='${esc(ME)}' OR to_email='${esc(ME)}') AND status='accepted'`);
+  const rows=sqlData(r);
+  if(!rows.length){list.innerHTML=`<div style="padding:18px;text-align:center;color:rgba(255,255,255,.28);font-size:12px;">매칭된 상대 없음 💔</div>`;return;}
+  const partners=[];
+  for(const row of rows){
+    const pe=row.from_email===ME?row.to_email:row.from_email;
+    const ur=await sql(`SELECT name,emoji FROM ll_users WHERE email='${esc(pe)}' LIMIT 1`);
+    const u=sqlData(ur)[0];
+    partners.push({email:pe,name:u?u.name:pe,emoji:u?u.emoji:'🌸'});
+  }
+  list.innerHTML=partners.map(p=>`
+    <div class="cuitem ${CUR_CHAT===p.email?'on':''}" onclick="openChat('${esc(p.email)}','${esc(p.name)}','${p.emoji}')">
+      <div class="odot"></div>
+      <div class="ava" style="width:38px;height:38px;font-size:16px;background:linear-gradient(135deg,var(--hot),var(--purple));">${p.emoji}</div>
+      <div><div style="font-weight:700;font-size:13px;">${p.name}</div><div style="font-size:10px;color:rgba(255,255,255,.3);">온라인 ✨</div></div>
+    </div>
+  `).join('');
+}
+
+async function openChat(email,name,emoji){
+  CUR_CHAT=email;CUR_CHAT_NAME=name;
+  document.getElementById('chdr').innerHTML=`
+    <div class="odot"></div>
+    <div class="ava" style="width:42px;height:42px;font-size:18px;background:linear-gradient(135deg,var(--hot),var(--purple));">${emoji}</div>
+    <div><div style="font-weight:900;font-size:14px;">${name}</div><div style="font-size:10px;color:rgba(255,255,255,.36);">매칭된 상대 💘</div></div>
+    <div style="margin-left:auto;font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,255,255,.25);">${email}</div>
+  `;
+  await loadMsgs(true);
+  document.getElementById('cinp').focus();
+  await loadChatList();
+}
+
+async function loadMsgs(scroll=true){
+  if(!CUR_CHAT)return;
+  const r=await sql(`SELECT * FROM ll_messages WHERE (from_email='${esc(ME)}' AND to_email='${esc(CUR_CHAT)}') OR (from_email='${esc(CUR_CHAT)}' AND to_email='${esc(ME)}') ORDER BY id ASC LIMIT 80`);
+  const msgs=sqlData(r);
+  const c=document.getElementById('cmsgs');
+  if(!msgs.length){c.innerHTML=`<div class="empty"><div class="ei">💌</div><h3>첫 메시지를 보내봐요!</h3></div>`;return;}
+  c.innerHTML=msgs.map(m=>`
+    <div style="display:flex;flex-direction:column;${m.from_email===ME?'align-items:flex-end;':'align-items:flex-start;'}">
+      <div class="cbbl ${m.from_email===ME?'bm':'bo'}">${m.message}</div>
+      <div class="bts">${(m.created_at||'').substring(11,16)}</div>
+    </div>
+  `).join('');
+  if(scroll)c.scrollTop=c.scrollHeight;
+}
+
+function sendEmoji(){
+  const inp=document.getElementById('cinp');
+  inp.value+=(inp.value?' ':'')+QUICK_EMOJIS[EMOJI_IDX%QUICK_EMOJIS.length];
+  EMOJI_IDX++;inp.focus();
+}
+
+async function sendMsg(){
+  if(!CUR_CHAT)return notify('채팅 상대를 선택해주세요','e','⚠️');
+  const inp=document.getElementById('cinp');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  inp.value='';
+  await sql(`INSERT INTO ll_messages (from_email,to_email,message) VALUES ('${esc(ME)}','${esc(CUR_CHAT)}','${esc(msg)}')`);
+  await loadMsgs(true);
+}
+
+// ============================================================
+// LEADERBOARD
+// ============================================================
+async function loadLB(){
+  const DEFS=[
+    {id:'lb1',title:'💀 많이 차인 사람 TOP',field:'rejected_by',label:'번 차임',col:'var(--hot)'},
+    {id:'lb2',title:'👊 많이 찬 사람 TOP',field:'rejected_others',label:'명 거절',col:'var(--purple)'},
+    {id:'lb3',title:'💘 매칭왕 TOP',field:'accepted',label:'커플',col:'var(--green)'},
+    {id:'lb4',title:'❤️‍🔥 신청 많이 받은',field:'received',label:'신청받음',col:'var(--cyan)'},
+  ];
+  const grid=document.getElementById('lbgrid');
+  grid.innerHTML=DEFS.map(d=>`<div class="lbc"><div class="lbhdr">${d.title}</div><div id="${d.id}"><div style="padding:20px;text-align:center;"><div class="ldg"></div></div></div></div>`).join('');
+  for(const d of DEFS){
+    const r=await sql(`SELECT email,${d.field} as cnt FROM ll_stats WHERE ${d.field}>0 ORDER BY ${d.field} DESC LIMIT 8`);
+    const rows=sqlData(r);
+    const el=document.getElementById(d.id);
+    if(!rows.length){el.innerHTML=`<div style="padding:20px;text-align:center;color:rgba(255,255,255,.26);font-size:12px;">아직 데이터 없음</div>`;continue;}
+    // get names
+    const named=[];
+    for(const row of rows){
+      const ur=await sql(`SELECT name,emoji FROM ll_users WHERE email='${esc(row.email)}' LIMIT 1`);
+      const u=sqlData(ur)[0];
+      named.push({...row,name:u?u.name:row.email,emoji:u?u.emoji:'🌸'});
+    }
+    el.innerHTML=named.map((row,i)=>`
+      <div class="lbrow" style="animation-delay:${i*.07}s;">
+        <div class="lbrnk ${i===0?'r1':i===1?'r2':i===2?'r3':''}">${['🥇','🥈','🥉'][i]||i+1}</div>
+        <div style="font-size:18px;">${row.emoji}</div>
+        <div class="lbnm">${row.name}</div>
+        <div class="lbcnt" style="background:${d.col}22;color:${d.col};">${row.cnt} ${d.label}</div>
+      </div>
+    `).join('');
+  }
+}
+
+// ============================================================
+// ACTIVITY
+// ============================================================
+async function addAct(msg,emoji='💘'){
+  await sql(`INSERT INTO ll_activity (msg,emoji) VALUES ('${esc(msg)}','${emoji}')`);
+}
+async function loadActivity(){
+  const r=await sql(`SELECT * FROM ll_activity ORDER BY id DESC LIMIT 50`);
+  const rows=sqlData(r);
+  const feed=document.getElementById('actfeed');
+  if(!rows.length){feed.innerHTML=`<div style="padding:30px;text-align:center;color:rgba(255,255,255,.28);">아직 활동이 없어요</div>`;return;}
+  feed.innerHTML=rows.map(row=>`
+    <div class="aitem">
+      <div style="font-size:18px;">${row.emoji||'💘'}</div>
+      <div style="flex:1;">${row.msg}</div>
+      <div class="atime">${(row.created_at||'').substring(11,16)}</div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// HERO STATS
+// ============================================================
+async function loadHeroStats(){
+  // ensureMasterToken이 자동으로 마스터 토큰 관리
+  await initDB();
+  const [u,m,rj]=await Promise.all([
+    sql(`SELECT COUNT(*) as c FROM ll_users`),
+    sql(`SELECT COUNT(*) as c FROM ll_matches WHERE status='accepted'`),
+    sql(`SELECT COUNT(*) as c FROM ll_matches WHERE status='rejected' OR status='rejected_by_me' OR status='pending'`)
+  ]);
+  // MASTER_TOKEN은 항상 유지
+  const hu=document.getElementById('hs-u');
+  const hm=document.getElementById('hs-m');
+  const hr=document.getElementById('hs-r');
+  function cnt(r){return(r&&r.success&&r.data&&r.data.length)?r.data[0].c:0;}
+  if(hu)animCnt(hu,cnt(u));
+  if(hm)animCnt(hm,cnt(m));
+  if(hr)animCnt(hr,cnt(rj));
+}
+function animCnt(el,target){let n=0;const step=Math.max(1,Math.ceil(target/25));const iv=setInterval(()=>{n=Math.min(n+step,target);el.textContent=n;if(n>=target)clearInterval(iv);},35);}
+
+// ============================================================
+// SCAN ANIMATION
+// ============================================================
+async function doScan(){
+  const ov=document.getElementById('sovl');ov.classList.add('show');
+  const bar=document.getElementById('sb2'),sts=document.getElementById('ssts2'),txt=document.getElementById('stxt2');
+  const msgs=['유저 DB 스캔 중...','프로필 분석 중...','MBTI 호환도 계산...','이상형 태그 매칭...','최적 상대 선출...','완료! 💘'];
+  let p=0;
+  await new Promise(res=>{
+    const iv=setInterval(()=>{
+      p+=3;bar.style.width=p+'%';
+      sts.textContent=msgs[Math.min(Math.floor(p/18),msgs.length-1)];
+      if(p>=100){clearInterval(iv);setTimeout(()=>{ov.classList.remove('show');res();},350);}
+    },40);
+  });
+  await loadMatches();
+  notify('매칭 완료! 💘','s','💘');
+}
+
+// ============================================================
+// SQL CONSOLE
+// ============================================================
+function openSQL(){document.getElementById('sqlmodal').classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+function setSQL(q){document.getElementById('sqlinp').value=q;}
+
+async function runSQL(){
+  const q=(document.getElementById('sqlinp').value||'').trim();
+  if(!q)return;
+  const out=document.getElementById('sqlout');
+  out.textContent='실행 중...';out.style.color='rgba(255,255,255,.6)';
+  const r=await sql(q);
+  if(!r.success){
+    out.style.color='var(--hot)';
+    out.textContent='ERROR:\n'+JSON.stringify(r,null,2);
+    return;
+  }
+  out.style.color='rgba(255,255,255,.75)';
+  if(r.data&&r.data.length>0){
+    const cols=r.columns||Object.keys(r.data[0]);
+    let html=`<div style="color:var(--cyan);font-size:10px;margin-bottom:8px;">${r.data.length}행 반환됨</div>`;
+    html+=`<table style="width:100%;border-collapse:collapse;font-size:11px;">`;
+    html+=`<tr>${cols.map(c=>`<th style="padding:5px 8px;text-align:left;color:var(--yellow);border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap;">${c}</th>`).join('')}</tr>`;
+    html+=r.data.map((row,i)=>`<tr style="${i%2?'background:rgba(255,255,255,.025)':''}">${cols.map(c=>`<td style="padding:4px 8px;border-bottom:1px solid rgba(255,255,255,.04);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${row[c]==null?'<span style="color:rgba(255,255,255,.3);">NULL</span>':row[c]}</td>`).join('')}</tr>`).join('');
+    html+=`</table>`;
+    out.innerHTML=html;
+  }else if(r.affected!==undefined){
+    out.innerHTML=`<span style="color:var(--green);">✅ ${r.affected}행 영향받음</span>\n${r.message||''}`;
+  }else{
+    out.textContent=JSON.stringify(r,null,2);
+  }
+}
+
+// ============================================================
+// KEYBOARD
+// ============================================================
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    ['pvmodal','sqlmodal'].forEach(id=>closeModal(id));
+    if(document.getElementById('movl').classList.contains('show'))closeMatch();
+  }
+});
+
+// ============================================================
+// SESSION RESTORE
+// ============================================================
+window.addEventListener('DOMContentLoaded',async()=>{
+  const st=sessionStorage.getItem('ll_t'),se=sessionStorage.getItem('ll_e');
+  if(st&&se){TOKEN=st;ME=se;await onLogin();}
+  else await loadHeroStats();
+});
+
+// Enter keys
+['le','lp'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+});
+</script>
+</body>
+</html>
